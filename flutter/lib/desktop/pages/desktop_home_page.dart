@@ -9,6 +9,7 @@ import 'package:flutter_hbb/udesk/udesk_log.dart';
 import 'package:flutter_hbb/udesk/udesk_update.dart';
 import 'package:flutter_hbb/udesk/udesk_thumb.dart';
 import 'package:flutter_hbb/udesk/udesk_session.dart';
+import 'package:flutter_hbb/udesk/udesk_auth.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/common/widgets/animated_rotation_widget.dart';
 import 'package:flutter_hbb/common/widgets/custom_password.dart';
@@ -196,23 +197,26 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 ],
               ),
               const Spacer(),
-              // UDesk: admin tool badge. The User/Admin choice is made per machine from the peer
-              // card's menu ("เข้าแบบ Admin" = silent, "เข้าแบบ User" = visible).
+              // UDesk: the Admin badge shows only after signing in as the admin; otherwise the
+              // program looks like a normal UDesk. The per-machine User/Admin choice is in the
+              // peer card's menu. Sign in from Settings → About.
               if (kUdeskAdminTool)
-                Container(
-                  margin: const EdgeInsets.only(right: 10),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF59A10),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: const Text('Admin',
-                      style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: Color(0xFF071A4D))),
-                ),
+                Obx(() => UdeskAuth.signedIn
+                    ? Container(
+                        margin: const EdgeInsets.only(right: 10),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF59A10),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: const Text('Admin',
+                            style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF071A4D))),
+                      )
+                    : const SizedBox.shrink()),
               Text('${bind.mainGetAppNameSync()} v$kUDeskVersion',
                   style: labelStyle),
             ],
@@ -946,6 +950,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   @override
   void initState() {
     super.initState();
+    // UDesk: restore the admin sign-in state so the admin UI (badge, per-machine Admin/User menu)
+    // shows immediately when already signed in.
+    if (kUdeskAdminTool) UdeskAuth.load();
     UdeskLog.event('app_start');
     UdeskUpdate.check();
     UdeskThumb.init();

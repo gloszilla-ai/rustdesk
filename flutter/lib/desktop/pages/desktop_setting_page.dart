@@ -2705,33 +2705,72 @@ class _AboutState extends State<_About> {
                     translate('Website'),
                     style: linkStyle,
                   ).marginSymmetric(vertical: 4.0)),
-              // UDesk: admin tool shows the office installer link so it can be copied and used
-              // to set up office machines (the link is not published on the public website).
+              // UDesk: admin sign-in. When not signed in the program looks like a normal UDesk;
+              // signing in with the admin Google account reveals the admin features (the Admin
+              // badge and the per-machine Admin/User choice in each peer card's menu) and the
+              // office installer link below.
               if (kUdeskAdminTool)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      const Text('ลิงก์ติดตั้งเครื่องออฟฟิศ: ',
-                          style: TextStyle(fontWeight: FontWeight.w600)),
-                      Flexible(
-                        child: SelectionArea(
-                          child: Text(kUdeskOfficeInstallUrl, style: linkStyle),
+                Obx(() {
+                  if (!UdeskAuth.signedIn) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8.0),
+                      child: OutlinedButton(
+                        onPressed:
+                            UdeskAuth.busy.value ? null : () => UdeskAuth.signIn(),
+                        child: Text(UdeskAuth.busy.value
+                            ? 'กำลังเข้าสู่ระบบ...'
+                            : 'เข้าสู่ระบบผู้ดูแล'),
+                      ),
+                    );
+                  }
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            const Text('ลิงก์ติดตั้งเครื่องออฟฟิศ: ',
+                                style: TextStyle(fontWeight: FontWeight.w600)),
+                            Flexible(
+                              child: SelectionArea(
+                                child: Text(kUdeskOfficeInstallUrl,
+                                    style: linkStyle),
+                              ),
+                            ),
+                            IconButton(
+                              tooltip: 'คัดลอกลิงก์',
+                              icon: const Icon(Icons.copy, size: 18),
+                              onPressed: () {
+                                Clipboard.setData(const ClipboardData(
+                                    text: kUdeskOfficeInstallUrl));
+                                showToast('คัดลอกลิงก์แล้ว');
+                              },
+                            ),
+                          ],
                         ),
-                      ),
-                      IconButton(
-                        tooltip: 'คัดลอกลิงก์',
-                        icon: const Icon(Icons.copy, size: 18),
-                        onPressed: () {
-                          Clipboard.setData(
-                              const ClipboardData(text: kUdeskOfficeInstallUrl));
-                          showToast('คัดลอกลิงก์แล้ว');
-                        },
-                      ),
-                    ],
-                  ),
-                ),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4.0),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: Text('ผู้ดูแล: ${UdeskAuth.email.value}',
+                                    overflow: TextOverflow.ellipsis),
+                              ),
+                              const SizedBox(width: 8),
+                              TextButton(
+                                onPressed: () => UdeskAuth.signOut(),
+                                child: const Text('ออกจากระบบ'),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }),
             ],
           ).marginOnly(left: _kContentHMargin)
         ]),

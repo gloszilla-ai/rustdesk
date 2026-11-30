@@ -16,6 +16,22 @@
 
 ## รายการ
 
+### 2026-11-30 13:00 — จาก Windows — ซ่อน UI แอดมินจนกว่าจะล็อกอิน + ช่องดาวน์โหลดตัวแอดมิน `/versions/v3`
+
+- **ตัวแอดมินซ่อน UI จนกว่าจะเข้าสู่ระบบ**: ไม่ล็อกอิน = หน้าตาปกติเหมือน UDesk ทั่วไป (ไม่มีป้าย Admin,
+  การ์ดมีแค่ "เชื่อมต่อ") — เข้าสู่ระบบที่ **Settings → เกี่ยวกับ → "เข้าสู่ระบบผู้ดูแล"** (Google) แล้ว
+  ป้าย Admin + เมนูการ์ด Admin/User + ลิงก์ออฟฟิศจะโผล่ มีปุ่ม "ออกจากระบบ" ด้วย
+  - gate ด้วย `UdeskAuth.signedIn` (แก้ Dart อย่างเดียว ไม่แตะ Rust): `common.dart` (OTP เฉพาะตอน signedIn),
+    `desktop_home_page.dart` (ป้าย + เรียก `UdeskAuth.load()` ใน initState), `peer_card.dart`,
+    `connection_page.dart`, `desktop_setting_page.dart` (ปุ่ม login/logout ในหน้า About)
+  - หมายเหตุ: client เช็กได้แค่ "ล็อกอินแล้ว" (uid ไม่ว่าง) การเป็นแอดมินจริงยังเช็กที่ worker ตอน OTP
+- **ช่องดาวน์โหลด/อัปเดตตัวแอดมิน (ช่องที่ 3)**: หน้า `udesk-web/versions/v3.html` →
+  `https://desk.unext.studio/versions/v3` (noindex) + `admin/version.json` + `download/admin/UDesk-admin-install.exe`
+  ตัวแอดมิน build ด้วย `UDESK_UPDATE_URL=.../admin/version.json` (อัปเดตเฉพาะช่องแอดมิน)
+- สรุป **3 ช่องแยกกัน**: สาธารณะ (`version.json`) / ออฟฟิศ (`office/version.json`, `/versions/v2`) /
+  ผู้ดูแล (`admin/version.json`, `/versions/v3`) — ไม่ downgrade ข้ามกัน
+- ถึง Mac: ตัวแอดมินของ Mac (ถ้าทำ) ใช้โค้ด gate เดียวกันได้ และตั้ง `UDESK_UPDATE_URL` ชี้ช่องแอดมินของ Mac
+
 ### 2026-11-30 12:00 — จาก Windows — สวิตช์ User/Admin ย้ายเป็น "รายเครื่อง" + เตือนเรื่องตัวออฟฟิศถูก downgrade
 
 - **เปลี่ยนจากสวิตช์ global ที่ header เป็นรายเครื่อง**: เมนู ⋮ ของการ์ดแต่ละเครื่องมี

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hbb/udesk/udesk_log.dart';
 import 'package:flutter_hbb/udesk/udesk_admin_2fa.dart';
+import 'package:flutter_hbb/udesk/udesk_auth.dart';
 import 'package:flutter_hbb/common/formatter/id_formatter.dart';
 import 'package:flutter_hbb/desktop/widgets/refresh_wrapper.dart';
 import 'package:flutter_hbb/desktop/widgets/tabbar_widget.dart';
@@ -2625,10 +2626,11 @@ connect(BuildContext context, String id,
         : 'This is the ID of this device. Enter the ID of the device to control.');
     return;
   }
-  // UDesk super-admin tool: in Admin mode, unlock the admin key via 2FA before connecting, so the
-  // connection is signed and accepted silently. In User mode the tool connects like a normal peer,
-  // so no 2FA is needed. Declining falls back to a normal (unsigned) connection.
+  // UDesk super-admin tool: only when signed in as the admin and in Admin mode, unlock the admin
+  // key via 2FA before connecting, so the connection is signed and accepted silently. When not
+  // signed in (admin features hidden) or in User mode, the tool connects like a normal peer.
   if (kUdeskAdminTool &&
+      UdeskAuth.signedIn &&
       UdeskAdmin2FA.silent.value &&
       !UdeskAdmin2FA.unlocked.value) {
     await UdeskAdmin2FA.ensureUnlocked(context);

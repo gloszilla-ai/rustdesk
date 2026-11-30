@@ -8,6 +8,7 @@ import 'package:flutter_hbb/models/peer_tab_model.dart';
 import 'package:flutter_hbb/models/state_model.dart';
 import 'package:flutter_hbb/udesk/udesk_thumb.dart';
 import 'package:flutter_hbb/udesk/udesk_admin_2fa.dart';
+import 'package:flutter_hbb/udesk/udesk_auth.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
@@ -70,8 +71,11 @@ class _PeerCardState extends State<_PeerCard>
         onDoubleTap: peerTabModel.multiSelectionMode
             ? null
             : () {
-                // UDesk: double-click defaults to Admin (silent); use the card menu for User.
-                if (kUdeskAdminTool) UdeskAdmin2FA.setSilent(true);
+                // UDesk: when signed in as admin, double-click defaults to Admin (silent); use the
+                // card menu for User. Not signed in -> normal connection.
+                if (kUdeskAdminTool) {
+                  UdeskAdmin2FA.setSilent(UdeskAuth.signedIn);
+                }
                 widget.connect(context, peer.id);
               },
         onTap: () {
@@ -616,11 +620,14 @@ abstract class BasePeerCard extends StatelessWidget {
   Future<List<MenuEntryBase<String>>> _buildConnectionMenuItems(
       BuildContext context) async {
     final List<MenuEntryBase<String>> menuItems = [
-      // UDesk: in the admin tool, choose the mode per machine — Admin (silent, signed, needs 2FA)
-      // or User (visible, connects like a normal peer). Otherwise the usual single Connect item.
-      if (kUdeskAdminTool) _udeskConnectAction(context, admin: true),
-      if (kUdeskAdminTool) _udeskConnectAction(context, admin: false),
-      if (!kUdeskAdminTool) _connectAction(context),
+      // UDesk: in the admin tool, once signed in as the admin, choose the mode per machine — Admin
+      // (silent, signed, needs 2FA) or User (visible, like a normal peer). Not signed in -> the
+      // usual single Connect item, so the program looks normal.
+      if (kUdeskAdminTool && UdeskAuth.signedIn)
+        _udeskConnectAction(context, admin: true),
+      if (kUdeskAdminTool && UdeskAuth.signedIn)
+        _udeskConnectAction(context, admin: false),
+      if (!kUdeskAdminTool || !UdeskAuth.signedIn) _connectAction(context),
       _transferFileAction(context),
       _viewCameraAction(context),
       _terminalAction(context),
