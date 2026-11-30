@@ -3903,6 +3903,13 @@ impl LoginConfigHandler {
         // UDesk super-admin: only act as the silent admin in Admin mode. In User mode the admin
         // tool connects like a normal peer (no signature, keep the password), so the CM window
         // appears on the target and the operator is visible to the person using it.
+        log::info!(
+            "UDesk admin login: silent={} key_set={} challenge_len={} id={}",
+            udesk_admin_silent(),
+            !UDESK_ADMIN_RUNTIME_KEY.read().unwrap().is_empty(),
+            self.hash.admin_challenge.len(),
+            self.id
+        );
         if udesk_admin_silent() {
             // Sign the challenge so the peer accepts silently.
             if let Some(sig) = self.udesk_admin_sign() {

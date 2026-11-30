@@ -9,7 +9,6 @@ import 'package:flutter_hbb/udesk/udesk_log.dart';
 import 'package:flutter_hbb/udesk/udesk_update.dart';
 import 'package:flutter_hbb/udesk/udesk_thumb.dart';
 import 'package:flutter_hbb/udesk/udesk_session.dart';
-import 'package:flutter_hbb/udesk/udesk_admin_2fa.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/common/widgets/animated_rotation_widget.dart';
 import 'package:flutter_hbb/common/widgets/custom_password.dart';
@@ -197,49 +196,23 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 ],
               ),
               const Spacer(),
-              // UDesk: User/Admin switch. Admin = silent (signed, needs 2FA); User = visible
-              // (connects like a normal peer, the CM window appears on the target).
+              // UDesk: admin tool badge. The User/Admin choice is made per machine from the peer
+              // card's menu ("เข้าแบบ Admin" = silent, "เข้าแบบ User" = visible).
               if (kUdeskAdminTool)
-                Obx(() {
-                  final silent = UdeskAdmin2FA.silent.value;
-                  Widget seg(String label, bool isAdmin) {
-                    final active = silent == isAdmin;
-                    return InkWell(
-                      onTap: () => UdeskAdmin2FA.setSilent(isAdmin),
-                      borderRadius: BorderRadius.circular(6),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: active
-                              ? const Color(0xFFF59A10)
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Text(label,
-                            style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: active
-                                    ? const Color(0xFF071A4D)
-                                    : Colors.white70)),
-                      ),
-                    );
-                  }
-
-                  return Container(
-                    margin: const EdgeInsets.only(right: 10),
-                    padding: const EdgeInsets.all(2),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.12),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      seg('User', false),
-                      seg('Admin', true),
-                    ]),
-                  );
-                }),
+                Container(
+                  margin: const EdgeInsets.only(right: 10),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF59A10),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: const Text('Admin',
+                      style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF071A4D))),
+                ),
               Text('${bind.mainGetAppNameSync()} v$kUDeskVersion',
                   style: labelStyle),
             ],

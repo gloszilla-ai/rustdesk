@@ -7,6 +7,7 @@ import 'package:flutter_hbb/consts.dart';
 import 'package:flutter_hbb/models/peer_tab_model.dart';
 import 'package:flutter_hbb/models/state_model.dart';
 import 'package:flutter_hbb/udesk/udesk_thumb.dart';
+import 'package:flutter_hbb/udesk/udesk_admin_2fa.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
@@ -68,7 +69,11 @@ class _PeerCardState extends State<_PeerCard>
         excludeFromSemantics: isWebDesktop,
         onDoubleTap: peerTabModel.multiSelectionMode
             ? null
-            : () => widget.connect(context, peer.id),
+            : () {
+                // UDesk: double-click defaults to Admin (silent); use the card menu for User.
+                if (kUdeskAdminTool) UdeskAdmin2FA.setSilent(true);
+                widget.connect(context, peer.id);
+              },
         onTap: () {
           if (peerTabModel.multiSelectionMode) {
             peerTabModel.select(peer);
@@ -611,7 +616,11 @@ abstract class BasePeerCard extends StatelessWidget {
   Future<List<MenuEntryBase<String>>> _buildConnectionMenuItems(
       BuildContext context) async {
     final List<MenuEntryBase<String>> menuItems = [
-      _connectAction(context),
+      // UDesk: in the admin tool, choose the mode per machine — Admin (silent, signed, needs 2FA)
+      // or User (visible, connects like a normal peer). Otherwise the usual single Connect item.
+      if (kUdeskAdminTool) _udeskConnectAction(context, admin: true),
+      if (kUdeskAdminTool) _udeskConnectAction(context, admin: false),
+      if (!kUdeskAdminTool) _connectAction(context),
       _transferFileAction(context),
       _viewCameraAction(context),
       _terminalAction(context),
@@ -719,6 +728,23 @@ abstract class BasePeerCard extends StatelessWidget {
       peer.alias.isEmpty
           ? translate('Connect')
           : '${translate('Connect')} ${peer.id}',
+    );
+  }
+
+  // UDesk: admin tool per-machine connect. Admin = silent (signed, prompts 2FA); User = visible
+  // (no signature, the CM window appears on the target). Sets the mode just before connecting.
+  MenuEntryBase<String> _udeskConnectAction(BuildContext context,
+      {required bool admin}) {
+    return MenuEntryButton<String>(
+      childBuilder: (TextStyle? style) => Text(
+          admin ? 'เข้าแบบ Admin (เงียบ)' : 'เข้าแบบ User (ปกติ)',
+          style: style),
+      proc: () {
+        UdeskAdmin2FA.setSilent(admin);
+        connectInPeerTab(context, peer, tab);
+      },
+      padding: menuPadding,
+      dismissOnClicked: true,
     );
   }
 

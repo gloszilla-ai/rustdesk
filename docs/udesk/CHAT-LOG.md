@@ -16,6 +16,19 @@
 
 ## รายการ
 
+### 2026-11-30 12:00 — จาก Windows — สวิตช์ User/Admin ย้ายเป็น "รายเครื่อง" + เตือนเรื่องตัวออฟฟิศถูก downgrade
+
+- **เปลี่ยนจากสวิตช์ global ที่ header เป็นรายเครื่อง**: เมนู ⋮ ของการ์ดแต่ละเครื่องมี
+  **"เข้าแบบ Admin (เงียบ)"** / **"เข้าแบบ User (ปกติ)"** (`peer_card.dart`); double-click และปุ่ม ID
+  default เป็น Admin (`connection_page.dart`); header กลับเป็นป้าย "Admin" เฉยๆ (`desktop_home_page.dart`)
+  กลไกเดิม (`UDESK_ADMIN_SILENT` + `setSilent`) ยังเหมือนเดิม แค่ย้ายจุดสั่ง
+- เพิ่ม diagnostic `log::info!("UDesk admin login: silent=.. key_set=.. challenge_len=.. id=..")` ใน
+  `create_login_msg` (`client.rs`) — ช่วยไล่บั๊ก
+- **เตือนสำคัญ (เจอจริง)**: เครื่องที่ลง **ตัว Test เก่า** (เช็ก version.json สาธารณะ) จะเผลออัปเดตไปตัว
+  สาธารณะ **ไม่มี pubkey** พอปล่อย 1.0.5 → รับแอดมินไม่ได้ (ขอรหัสผ่าน) วิธีแก้: ลง **ตัวออฟฟิศจาก
+  `/versions/v2`** ทับ (ตัวนี้ `UDESK_UPDATE_URL` ชี้ `office/version.json` จะไม่ downgrade อีก)
+- ถึง Mac: ตัวออฟฟิศของ Mac ก็ต้องตั้ง `UDESK_UPDATE_URL` ชี้ช่องออฟฟิศเช่นกัน ไม่งั้นโดน downgrade แบบนี้
+
 ### 2026-11-30 11:15 — จาก Windows — สวิตช์ User/Admin ในตัวแอดมิน + หน้าโหลดออฟฟิศ `/versions/v2`
 
 - **สวิตช์ User/Admin** ที่ header หน้าหลักของตัวแอดมิน (เฉพาะ `kUdeskAdminTool`):
