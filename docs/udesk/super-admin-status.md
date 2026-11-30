@@ -143,3 +143,28 @@
 - branch `udesk` (repo public: `github.com/gloszilla-ai/rustdesk`)
 - commit ล่าสุดของระบบเงียบ: `5837591` (silent connect leaves no trace)
 - ห้าม commit: `D:\udesk-tools\*` (กุญแจ/secret), `.wrangler/` cache
+
+---
+
+## 9. อัปเดต 2026-11-30 (v1.0.5)
+
+### สวิตช์ User/Admin รายเครื่อง
+- เมนู ⋮ ของการ์ดแต่ละเครื่องมี **"เข้าแบบ Admin (เงียบ)"** / **"เข้าแบบ User (ปกติ)"** (`peer_card.dart`)
+  double-click/ปุ่ม ID default = Admin; กลไก `UDESK_ADMIN_SILENT` (atomic) + `set_udesk_admin_silent` ใน
+  `client.rs`, FFI `udesk-admin-silent`, Dart `UdeskAdmin2FA.silent`/`setSilent`
+
+### ซ่อน UI แอดมินจนกว่าจะล็อกอิน
+- gate ด้วย `UdeskAuth.signedIn` (uid ไม่ว่าง): ป้าย Admin, เมนูการ์ด, OTP, ลิงก์ออฟฟิศ โผล่เฉพาะหลังล็อกอิน
+  เข้าสู่ระบบ/ออกจากระบบที่ **Settings → About** (`desktop_setting_page.dart`); restore state ใน
+  `desktop_home_page.dart` initState (`UdeskAuth.load()`) — เป็น Dart ล้วน ไม่แตะ Rust
+- หมายเหตุ: client รู้แค่ "ล็อกอินแล้ว" การเป็นแอดมินจริงเช็กที่ worker ตอน OTP (admin UID เป็น secret)
+
+### 3 ช่องปล่อยรุ่น (แยก update กัน ไม่ downgrade ข้าม)
+| ช่อง | หน้าโหลด | version.json | installer | env ที่ build |
+|---|---|---|---|---|
+| สาธารณะ | `desk.unext.studio` | `version.json` | `download/UDesk-<v>-install.exe` | (ไม่ตั้ง) |
+| ออฟฟิศ | `/versions/v2` | `office/version.json` | `download/office/UDesk-office-install.exe` | `UDESK_ADMIN_PUB_KEY` + `UDESK_UPDATE_URL=.../office/version.json` |
+| ผู้ดูแล | `/versions/v3` | `admin/version.json` | `download/admin/UDesk-admin-install.exe` | `UDESK_ADMIN_TOOL=1` + `UDESK_OTP_WORKER_URL` + `UDESK_UPDATE_URL=.../admin/version.json` |
+- **สำคัญ (เจอจริง)**: ตัว Test เก่าที่เช็ก version.json สาธารณะจะโดน downgrade เป็นตัวไม่มี pubkey → เครื่อง
+  ออฟฟิศทุกเครื่องต้องลงจาก `/versions/v2` ทับ (ตัวนี้ `UDESK_UPDATE_URL` แยกแล้ว จะไม่โดนอีก)
+- `udesk_update.dart` `_kVersionUrl` = `String.fromEnvironment('UDESK_UPDATE_URL', default สาธารณะ)`
