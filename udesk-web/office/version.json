@@ -1,9 +1,9 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "windows": {
-    "version": "1.0.5",
+    "version": "1.0.6",
     "url": "https://desk.unext.studio/download/office/UDesk-office-install.exe",
-    "sha256": "63eeeffb0cbb8b1d293d15a754e885f859dc4c50d20ff3c0b6415af2aac68c60",
-    "size": 25825792
+    "sha256": "73df1beaa03e0b83806cfd3308031287c2096aca0b368a5eb09f77e53480056e",
+    "size": 25824256
   }
 }
