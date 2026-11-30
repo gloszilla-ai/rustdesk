@@ -65,8 +65,7 @@ const bool kUdeskAdminTool =
 // UDesk: the office/admin-target installer (public key baked). Shown only in the admin tool's
 // About page so the admin can copy it and install on office machines. Never linked from the
 // public website, so a random visitor never gets a pubkey build.
-const String kUdeskOfficeInstallUrl =
-    'https://desk.unext.studio/download/office/UDesk-office-install.exe';
+const String kUdeskOfficeInstallUrl = 'https://desk.unext.studio/versions/v2';
 
 const String kAppTypeMain = "main";
 

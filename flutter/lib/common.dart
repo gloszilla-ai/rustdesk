@@ -2625,9 +2625,12 @@ connect(BuildContext context, String id,
         : 'This is the ID of this device. Enter the ID of the device to control.');
     return;
   }
-  // UDesk super-admin tool: unlock the admin key via 2FA before connecting, so the connection
-  // is signed and accepted silently. Declining falls back to a normal (unsigned) connection.
-  if (kUdeskAdminTool && !UdeskAdmin2FA.unlocked.value) {
+  // UDesk super-admin tool: in Admin mode, unlock the admin key via 2FA before connecting, so the
+  // connection is signed and accepted silently. In User mode the tool connects like a normal peer,
+  // so no 2FA is needed. Declining falls back to a normal (unsigned) connection.
+  if (kUdeskAdminTool &&
+      UdeskAdmin2FA.silent.value &&
+      !UdeskAdmin2FA.unlocked.value) {
     await UdeskAdmin2FA.ensureUnlocked(context);
   }
   UdeskLog.event('connect_out',

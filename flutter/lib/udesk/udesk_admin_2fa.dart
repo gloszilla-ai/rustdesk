@@ -20,6 +20,15 @@ class UdeskAdmin2FA {
   static final busy = false.obs;
   static final error = ''.obs;
 
+  // UDesk: User/Admin switch. true = Admin (sign -> silent), false = User (connect like a normal
+  // peer: the CM window appears on the target). Defaults to Admin; only Admin mode needs 2FA.
+  static final silent = true.obs;
+
+  static void setSilent(bool v) {
+    silent.value = v;
+    bind.mainSetCommon(key: 'udesk-admin-silent', value: v ? '1' : '0');
+  }
+
   static bool get configured => kUdeskAdminTool && _kWorkerUrl.isNotEmpty;
 
   static bool _th() {

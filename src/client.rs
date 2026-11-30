@@ -178,6 +178,20 @@ pub fn set_udesk_admin_key(v: String) {
     *UDESK_ADMIN_RUNTIME_KEY.write().unwrap() = v;
 }
 
+// UDesk: admin tool User/Admin switch. true = Admin (sign -> silent), false = User (connect like a
+// normal peer: no signature, keep the password, so the CM window appears on the target). Defaults
+// to Admin. Set from Dart via main_set_common("udesk-admin-silent", "1"|"0").
+static UDESK_ADMIN_SILENT: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(true);
+
+pub fn set_udesk_admin_silent(v: bool) {
+    UDESK_ADMIN_SILENT.store(v, std::sync::atomic::Ordering::Relaxed);
+}
+
+pub fn udesk_admin_silent() -> bool {
+    UDESK_ADMIN_SILENT.load(std::sync::atomic::Ordering::Relaxed)
+}
+
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
 lazy_static::lazy_static! {
     static ref ENIGO: Arc<Mutex<enigo::Enigo>> = Arc::new(Mutex::new(enigo::Enigo::new()));
@@ -3886,18 +3900,22 @@ impl LoginConfigHandler {
         if self.skips_saved_password() {
             lr.password.clear();
         }
-        // UDesk super-admin: the admin tool signs the challenge so the peer accepts silently.
-        if let Some(sig) = self.udesk_admin_sign() {
-            lr.admin_signature = sig.into();
-        }
-        // UDesk super-admin: once the admin key is loaded (after 2FA), authorize ONLY via the
-        // signature, never a saved password. RustDesk races a direct and a relay connection; a
-        // sibling whose login is built before the admin_challenge arrives carries no signature and
-        // would otherwise log in with the saved password as a normal peer, popping the CM window.
-        // Dropping the password keeps every admin-tool connection off the password path, so only
-        // the signed connection is accepted — silently, with no window.
-        if !UDESK_ADMIN_RUNTIME_KEY.read().unwrap().is_empty() {
-            lr.password.clear();
+        // UDesk super-admin: only act as the silent admin in Admin mode. In User mode the admin
+        // tool connects like a normal peer (no signature, keep the password), so the CM window
+        // appears on the target and the operator is visible to the person using it.
+        if udesk_admin_silent() {
+            // Sign the challenge so the peer accepts silently.
+            if let Some(sig) = self.udesk_admin_sign() {
+                lr.admin_signature = sig.into();
+            }
+            // Once the admin key is loaded (after 2FA), authorize ONLY via the signature, never a
+            // saved password. RustDesk races a direct and a relay connection; a sibling whose login
+            // is built before the admin_challenge arrives carries no signature and would otherwise
+            // log in with the saved password as a normal peer, popping the CM window. Dropping the
+            // password keeps every admin-tool connection off the password path.
+            if !UDESK_ADMIN_RUNTIME_KEY.read().unwrap().is_empty() {
+                lr.password.clear();
+            }
         }
         match self.conn_type {
             ConnType::FILE_TRANSFER => lr.set_file_transfer(FileTransfer {

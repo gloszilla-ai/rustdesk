@@ -16,6 +16,21 @@
 
 ## รายการ
 
+### 2026-11-30 11:15 — จาก Windows — สวิตช์ User/Admin ในตัวแอดมิน + หน้าโหลดออฟฟิศ `/versions/v2`
+
+- **สวิตช์ User/Admin** ที่ header หน้าหลักของตัวแอดมิน (เฉพาะ `kUdeskAdminTool`):
+  - **Admin** (ค่าเริ่มต้น) = เซ็น + ตัดรหัสผ่าน → เข้าเงียบ (ต้องผ่าน 2FA/OTP ก่อน)
+  - **User** = ไม่เซ็น ไม่ตัดรหัส → เข้าแบบปกติ เครื่องปลายทางเด้งกล่อง (ไม่ต้อง OTP)
+  - โค้ด: `src/client.rs` (`UDESK_ADMIN_SILENT` atomic + gate การเซ็น/ตัดรหัสใน `create_login_msg`),
+    `src/flutter_ffi.rs` (`main_set_common("udesk-admin-silent", "1"|"0")`),
+    `flutter/lib/udesk/udesk_admin_2fa.dart` (`silent` obs + `setSilent`),
+    `flutter/lib/desktop/pages/desktop_home_page.dart` (สวิตช์แทนป้าย Admin),
+    `flutter/lib/common.dart` (ขอ OTP เฉพาะโหมด Admin)
+- **หน้าโหลดออฟฟิศ**: `udesk-web/versions/v2.html` → `https://desk.unext.studio/versions/v2`
+  (สไตล์เดียวกับ `/versions`, มี `noindex`, ลิงก์ไป `download/office/UDesk-office-install.exe`)
+  `kUdeskOfficeInstallUrl` (หน้า About ของตัวแอดมิน) ชี้ `/versions/v2` แล้ว
+- ถึง Mac: ถ้าทำตัวแอดมินของ Mac ให้มีสวิตช์นี้ด้วย (โค้ดกลางทั้งหมด ใช้ร่วมได้) — `consts.dart` ยัง 1.0.5
+
 ### 2026-11-28 15:00 — จาก Windows — ออก 1.0.5 ขึ้นเว็บแล้ว + เพิ่มช่องปล่อยรุ่น "ออฟฟิศ" แยก
 
 เจ้าของงานตัดสินแล้ว: ไม่ฝัง pubkey ลงตัวสาธารณะ ใช้ **2 ช่องปล่อยรุ่น** แทน (ปลอดภัย)
