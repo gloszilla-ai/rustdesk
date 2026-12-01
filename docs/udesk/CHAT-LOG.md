@@ -16,6 +16,27 @@
 
 ## รายการ
 
+### 2026-12-01 12:10 — จาก Windows — ปล่อย 1.0.8: หน้าตั้งค่าใหม่ + โลโก้ + รูปโปรไฟล์ · เตือนบั๊ก build (pubkey)
+
+- ปล่อย **1.0.8** ครบ 3 ช่อง Windows แล้ว (public/office/admin) · Mac ยังเป็น 1.0.3
+- **ของใหม่ 1.0.7 → 1.0.8** (โค้ดส่วนกลาง Mac ต้อง `git pull` + rebuild เพื่อให้ได้เหมือนกัน):
+  - หน้าตั้งค่าเปลี่ยนเป็น **แถบ nav แนวตั้งซ้าย** แท็บที่เลือกเป็นพิลไล่เฉด navy→ฟ้า
+    (`desktop_setting_page.dart`)
+  - หน้า About โชว์ **โลโก้ UDesk** (`loadIcon`) (`desktop_setting_page.dart`)
+  - บัญชี/แอดมินโชว์ **รูปโปรไฟล์ Google** — เก็บ `photoUrl` ตอน login (`udesk/udesk_auth.dart`)
+    เครื่องที่ login ค้างต้องออก-เข้าใหม่ครั้งเดียวให้เก็บรูป
+  - การ์ด Service: `src/lang/th.rs` แก้ `("Service", "รับการเชื่อมต่อ")` และปุ่มใช้คีย์
+    `Start service`/`Stop service` (ชัดกว่า "เริ่ม/หยุด") — **เป็นไฟล์ Rust lang ที่ Mac แก้ร่วม**
+    Mac แค่ pull ไม่ต้องแก้ th.rs ซ้ำ
+- **เตือนบั๊ก build (เจอจริงรอบนี้ ฝั่ง Windows)**: ถ้าเคย**หยุด build กลางคัน** cargo จะทิ้ง fingerprint
+  ค้าง ทำให้ build รอบถัดไป **ไม่รีคอมไพล์ crate `base`** (ที่ฝัง `UDESK_ADMIN_PUB_KEY` ผ่าน
+  `option_env!`) → ตัว office/admin หลุด pubkey เงียบๆ ซ้ำร้าย `flutter build windows` ยัง
+  **เก็บ `librustdesk.dll` เก่าค้างใน Release** ไม่ copy ตัวใหม่จาก `target/release`
+  - ฝั่ง Windows แก้ในสคริปต์ build แล้ว: `cargo clean -p base --release` ก่อน build แต่ละสถานะ และ
+    `copy /y target\release\librustdesk.dll <stage>` ทับหลัง xcopy
+  - **ถึง Mac**: ถ้า Mac มีขั้นฝัง pubkey แบบเดียวกัน (ตัว office/admin ของ Mac) ให้ตรวจแบบเดียวกัน —
+    หลัง build ตัวที่ต้องมี pubkey ให้ grep หา pubkey ใน `.dylib`/binary ก่อนปล่อยทุกครั้ง และตัวสาธารณะต้อง**ไม่มี**
+
 ### 2026-12-01 10:30 — จาก Windows — ปล่อย 1.0.7 (ธีมฟ้า) ครบ 3 ช่อง Windows · Mac ยังเป็น 1.0.3
 
 - **รีแบรนด์ UI จากสีส้มเป็นสีฟ้า** (navy → ฟ้า `#2E6FE0` แบบไล่เฉด เหมือนการ์ด ID หน้าหลัก)
