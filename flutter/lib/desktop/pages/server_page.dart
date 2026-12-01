@@ -458,14 +458,7 @@ class _CmHeaderState extends State<_CmHeader>
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10.0),
-        gradient: LinearGradient(
-          begin: Alignment.topRight,
-          end: Alignment.bottomLeft,
-          colors: [
-            Color(0xFF0C2766),
-            MyTheme.navy,
-          ],
-        ),
+        gradient: MyTheme.brandGradient,
       ),
       margin: EdgeInsets.symmetric(horizontal: 5.0, vertical: 10.0),
       padding: EdgeInsets.only(
@@ -605,7 +598,7 @@ class _CmHeaderState extends State<_CmHeader>
         client.name.isNotEmpty ? client.name[0] : '?',
         style: TextStyle(
           fontWeight: FontWeight.bold,
-          color: MyTheme.orange,
+          color: MyTheme.brandBlue,
           fontSize: 55,
         ),
       ),
@@ -633,7 +626,7 @@ class _PrivilegeBoardState extends State<_PrivilegeBoard> {
       child: Container(
         decoration: BoxDecoration(
           color: enabled
-              ? (canModify ? MyTheme.orange : MyTheme.orange.withOpacity(0.6))
+              ? (canModify ? MyTheme.brandBlue : MyTheme.brandBlue.withOpacity(0.6))
               : Colors.grey[700],
           borderRadius: BorderRadius.circular(10.0),
         ),
@@ -1106,13 +1099,13 @@ class _CmControlPanel extends StatelessWidget {
                   children: [
                     buildButton(
                       context,
-                      color: MyTheme.orange,
+                      color: MyTheme.brandBlue,
                       onClick: () {
                         handleAccept(context);
                         windowManager.minimize();
                       },
                       text: 'Accept',
-                      textColor: MyTheme.navy,
+                      textColor: Colors.white,
                     ),
                   ],
                 ),

@@ -252,9 +252,9 @@ class MyTheme {
   MyTheme._();
 
   static const Color grayBg = Color(0xFFEFEFF2);
-  static const Color accent = Color(0xFFF59A10);
-  static const Color accent50 = Color(0x77F59A10);
-  static const Color accent80 = Color(0xAAF59A10);
+  static const Color accent = Color(0xFF2E6FE0);
+  static const Color accent50 = Color(0x772E6FE0);
+  static const Color accent80 = Color(0xAA2E6FE0);
   static const Color canvasColor = Color(0xFF212121);
   static const Color border = Color(0xFFCCCCCC);
   static const Color idColor = Color(0xFF00B6F0);
@@ -265,9 +265,15 @@ class MyTheme {
   static const Color hoverBorder = Color(0xFF999999);
   // UDesk brand palette
   static const Color navy = Color(0xFF071A4D);
-  static const Color orange = Color(0xFFF59A10);
-  static const Color orangeHover = Color(0xFFD97E05);
+  static const Color brandBlue = Color(0xFF2E6FE0);
+  static const Color brandBlueHover = Color(0xFF2358C4);
   static const Color online = Color(0xFF1D9E75);
+  // navy -> blue gradient, matching the home ID card
+  static const LinearGradient brandGradient = LinearGradient(
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+    colors: [navy, Color(0xFF16409C), brandBlue],
+  );
 
   // ListTile
   static const ListTileThemeData listTileTheme = ListTileThemeData(
@@ -439,7 +445,7 @@ class MyTheme {
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: MyTheme.accent,
-        foregroundColor: MyTheme.navy,
+        foregroundColor: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8.0),
         ),
@@ -544,7 +550,7 @@ class MyTheme {
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: MyTheme.accent,
-        foregroundColor: MyTheme.navy,
+        foregroundColor: Colors.white,
         disabledForegroundColor: Colors.white70,
         disabledBackgroundColor: Colors.white10,
         shape: RoundedRectangleBorder(

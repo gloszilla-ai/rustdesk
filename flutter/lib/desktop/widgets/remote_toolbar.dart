@@ -325,8 +325,8 @@ class ToolbarState {
 }
 
 class _ToolbarTheme {
-  static const Color blueColor = MyTheme.orange;
-  static const Color hoverBlueColor = MyTheme.orangeHover;
+  static const Color blueColor = MyTheme.brandBlue;
+  static const Color hoverBlueColor = MyTheme.brandBlueHover;
   static Color inactiveColor = Colors.grey[800]!;
   static Color hoverInactiveColor = Colors.grey[850]!;
 
