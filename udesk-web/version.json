@@ -1,10 +1,10 @@
 {
   "version": "1.0.3",
   "windows": {
-    "version": "1.0.6",
-    "url": "https://desk.unext.studio/download/UDesk-1.0.6-install.exe",
-    "sha256": "127b8d3f7d441fe23d435e19b610ba13f1f2b3827ebe33e5fa6e8e3666df5f7d",
-    "size": 25823232
+    "version": "1.0.7",
+    "url": "https://desk.unext.studio/download/UDesk-1.0.7-install.exe",
+    "sha256": "61ed66dc225271103f65b649b9dd34cea44ec55207c9a431ef08c6a3b71ed8e8",
+    "size": 25820160
   },
   "macos": {
     "arm64": {

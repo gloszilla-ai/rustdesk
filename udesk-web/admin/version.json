@@ -1,9 +1,9 @@
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "windows": {
-    "version": "1.0.6",
+    "version": "1.0.7",
     "url": "https://desk.unext.studio/download/admin/UDesk-admin-install.exe",
-    "sha256": "1b637f769f5563eab40ba3948c29c97b9265b9a423a35f072c981028329dd210",
-    "size": 25829376
+    "sha256": "e819e77d4f5ecf4d108f96ea4716cb2fc2a1709d1faa36e89dd3688e3f7bc86f",
+    "size": 25826816
   }
 }
