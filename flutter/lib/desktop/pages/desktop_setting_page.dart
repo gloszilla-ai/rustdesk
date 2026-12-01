@@ -283,77 +283,31 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
       backgroundColor: Theme.of(context).colorScheme.background,
       body: _buildBlock(
         children: <Widget>[
+          _settingNavRail(context, _settingTabs()),
+          const VerticalDivider(width: 1),
           Expanded(
-            child: Column(children: [
-              _udeskTabBar(context, _settingTabs()),
-              const Divider(height: 1),
-              Expanded(
-                child: Container(
-                  color: Theme.of(context).scaffoldBackgroundColor,
-                  padding: const EdgeInsets.only(right: _kCardLeftMargin),
-                  child: PageView(
-                    controller: controller,
-                    physics: NeverScrollableScrollPhysics(),
-                    children: _children(),
-                  ),
-                ),
+            child: Container(
+              color: Theme.of(context).scaffoldBackgroundColor,
+              padding: const EdgeInsets.only(right: _kCardLeftMargin),
+              child: PageView(
+                controller: controller,
+                physics: NeverScrollableScrollPhysics(),
+                children: _children(),
               ),
-            ]),
-          )
+            ),
+          ),
         ],
       ),
     );
   }
 
-  // UDesk: the settings sections are a horizontal tab bar across the top.
-  Widget _udeskTabBar(BuildContext context, List<_TabInfo> tabs) {
+  // UDesk: settings sections as a left vertical nav rail (see settings mockup).
+  Widget _settingNavRail(BuildContext context, List<_TabInfo> tabs) {
     return Container(
-      height: 52,
+      width: _kTabWidth,
       color: Theme.of(context).colorScheme.background,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        children: tabs
-            .map((tab) => Obx(() {
-                  final selected = tab.key == selectedTab.value;
-                  final color = selected ? _accentColor : null;
-                  return InkWell(
-                    borderRadius: BorderRadius.circular(9),
-                    onTap: () {
-                      if (selectedTab.value != tab.key) {
-                        int index =
-                            DesktopSettingPage.tabKeys.indexOf(tab.key);
-                        if (index == -1) {
-                          return;
-                        }
-                        controller.jumpToPage(index);
-                      }
-                      selectedTab.value = tab.key;
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
-                      decoration: BoxDecoration(
-                          color: selected
-                              ? _accentColor.withOpacity(0.12)
-                              : null,
-                          borderRadius: BorderRadius.circular(9)),
-                      child: Row(children: [
-                        Icon(selected ? tab.selected : tab.unselected,
-                            color: color, size: 18),
-                        const SizedBox(width: 8),
-                        Text(translate(tab.label),
-                            style: TextStyle(
-                                color: color,
-                                fontSize: 14,
-                                fontWeight: selected
-                                    ? FontWeight.w600
-                                    : FontWeight.w400)),
-                      ]),
-                    ),
-                  ).marginOnly(right: 4);
-                }))
-            .toList(),
-      ),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+      child: _listView(tabs: tabs),
     );
   }
 
@@ -406,37 +360,48 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
 
   Widget _listItem({required _TabInfo tab}) {
     return Obx(() {
-      bool selected = tab.key == selectedTab.value;
-      return SizedBox(
-        width: _kTabWidth,
-        height: _kTabHeight,
-        child: InkWell(
-          onTap: () {
-            if (selectedTab.value != tab.key) {
-              int index = DesktopSettingPage.tabKeys.indexOf(tab.key);
-              if (index == -1) {
-                return;
-              }
-              controller.jumpToPage(index);
+      final selected = tab.key == selectedTab.value;
+      final unselColor =
+          Theme.of(context).colorScheme.onSurface.withOpacity(0.7);
+      return InkWell(
+        borderRadius: BorderRadius.circular(9),
+        onTap: () {
+          if (selectedTab.value != tab.key) {
+            int index = DesktopSettingPage.tabKeys.indexOf(tab.key);
+            if (index == -1) {
+              return;
             }
-            selectedTab.value = tab.key;
-          },
+            controller.jumpToPage(index);
+          }
+          selectedTab.value = tab.key;
+        },
+        child: Container(
+          height: _kTabHeight,
+          margin: const EdgeInsets.symmetric(vertical: 3),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          decoration: BoxDecoration(
+            gradient: selected ? MyTheme.brandGradient : null,
+            borderRadius: BorderRadius.circular(9),
+            boxShadow: selected
+                ? [
+                    BoxShadow(
+                        color: MyTheme.brandBlue.withOpacity(0.28),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4))
+                  ]
+                : null,
+          ),
           child: Row(children: [
-            Container(
-              width: 4,
-              height: _kTabHeight * 0.7,
-              color: selected ? _accentColor : null,
-            ),
             Icon(
               selected ? tab.selected : tab.unselected,
-              color: selected ? _accentColor : null,
+              color: selected ? Colors.white : unselColor,
               size: 20,
-            ).marginOnly(left: 13, right: 10),
+            ).marginOnly(right: 10),
             Text(
               translate(tab.label),
               style: TextStyle(
-                  color: selected ? _accentColor : null,
-                  fontWeight: FontWeight.w400,
+                  color: selected ? Colors.white : unselColor,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
                   fontSize: _kContentFontSize),
             ),
           ]),
