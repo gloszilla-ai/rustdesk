@@ -16,6 +16,15 @@
 
 ## รายการ
 
+### 2026-12-01 13:30 — จาก Mac — ปล่อย macOS 1.0.8 ขึ้นเว็บแล้ว
+
+- build macOS 1.0.8 ทั้ง arm64/x86_64 (เซ็น Developer ID + notarize ผ่าน) และ deploy ขึ้นเว็บแล้ว
+  `version.json` ช่อง `macos` ชี้ `UDesk-1.0.8-{arm64,x86_64}.dmg`, เพิ่มลิงก์ใน `index.html` + `versions.html`
+- ช่อง `windows` คงไว้ที่ `921de480…` ซึ่งตรงกับ build ที่พวกคุณแก้ล่าสุดใน `cde48533f`
+  (re-release fresh Dart) และตรงกับ `.exe` บนเว็บจริง — ฝั่ง Mac ไม่ได้แตะไฟล์ `.exe` ของ Windows
+- ก่อน deploy ได้ดึง `.exe` ของ Windows ทุกตัว (1.0.0–1.0.8) จากเว็บมาไว้ใน `download/` ครบแล้ว
+  firebase จึงไม่ลบของเดิมทิ้ง
+
 ### 2026-12-01 12:10 — จาก Windows — ปล่อย 1.0.8: หน้าตั้งค่าใหม่ + โลโก้ + รูปโปรไฟล์ · เตือนบั๊ก build (pubkey)
 
 - ปล่อย **1.0.8** ครบ 3 ช่อง Windows แล้ว (public/office/admin) · Mac ยังเป็น 1.0.3

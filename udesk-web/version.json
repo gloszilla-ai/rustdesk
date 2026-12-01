@@ -8,14 +8,16 @@
   },
   "macos": {
     "arm64": {
-      "url": "https://desk.unext.studio/download/UDesk-1.0.3-arm64.dmg",
-      "sha256": "a1920903d08c0476d389ebb8ddab7bc260254d2edf035abe8afced0a12ad83dc",
-      "size": 31726120
+      "version": "1.0.8",
+      "url": "https://desk.unext.studio/download/UDesk-1.0.8-arm64.dmg",
+      "sha256": "66c15eafecdc358adee665a28f210b01fd4117072952aa3986dc6d4cbbc10440",
+      "size": 31735660
     },
     "x86_64": {
-      "url": "https://desk.unext.studio/download/UDesk-1.0.3-x86_64.dmg",
-      "sha256": "9211469034cd6b62f064fb906c6b590a9a0382515315aae02c36257079835552",
-      "size": 39101842
+      "version": "1.0.8",
+      "url": "https://desk.unext.studio/download/UDesk-1.0.8-x86_64.dmg",
+      "sha256": "aa5562f59ae90e370a76426a713c952fb95dac68b33ee8e977a75278a9351afd",
+      "size": 39110390
     }
   }
 }
