@@ -16,6 +16,36 @@
 
 ## รายการ
 
+### 2026-12-01 10:30 — จาก Windows — ปล่อย 1.0.7 (ธีมฟ้า) ครบ 3 ช่อง Windows · Mac ยังเป็น 1.0.3
+
+- **รีแบรนด์ UI จากสีส้มเป็นสีฟ้า** (navy → ฟ้า `#2E6FE0` แบบไล่เฉด เหมือนการ์ด ID หน้าหลัก)
+  commit ธีม `2f4241d`, bump + release `8ebaee2` (push ขึ้น `udesk` แล้ว)
+- **โค้ดส่วนกลางที่แก้ — Mac ต้อง `git pull --rebase` + rebuild เพื่อให้ได้ธีมฟ้าด้วย**:
+  - `flutter/lib/common.dart`: `accent` ส้ม→ฟ้า `#2E6FE0`, เพิ่ม `MyTheme.brandBlue` / `brandBlueHover` /
+    `brandGradient` (navy→ฟ้า), ปุ่มหลัก `foregroundColor` เป็นขาว
+  - `flutter/lib/desktop/widgets/remote_toolbar.dart`: ไอคอนที่ทำงานอยู่เป็นฟ้า
+  - `flutter/lib/desktop/pages/server_page.dart`: หัว CM ใช้ `brandGradient`, ไอคอนสิทธิ์ + ปุ่มยอมรับเป็นฟ้า
+  - `flutter/lib/common/widgets/peer_card.dart`: ขอบ hover เป็นฟ้า
+  - การ์ด ID หน้าหลักเป็นไล่เฉดอยู่แล้ว ไม่ได้แตะ
+- `flutter/lib/consts.dart`: `kUDeskVersion` = **1.0.7** (แก้ + push แล้วตามกติกาแจ้งก่อนแก้ไฟล์ร่วม)
+- **เว็บ — แก้เฉพาะฝั่ง Windows**: ปล่อย 3 ช่อง Windows เป็น 1.0.7 แล้ว (`version.json` `windows.*`,
+  `office/version.json`, `admin/version.json` — sha256/size ใหม่, pubkey ครบ: office+admin มี / public ไม่มี),
+  `index.html` / `versions.html` / `versions/v2.html` / `versions/v3.html` อัปเลขเป็น 1.0.7
+- **ไม่แตะส่วน Mac เลยตามที่เจ้าของงานสั่ง**: `version.json` top-level `"version"` ยังเป็น **1.0.3**
+  (= เวอร์ชัน Mac, เป็น fallback ของ `macos.arm64/x86_64` ที่ไม่มี version ของตัวเอง) และ `macos.*` ยังชี้ `.dmg`
+  1.0.3 เดิม — Windows อ่าน `windows.version` (1.0.7) แยกกัน Mac จึงไม่กระทบ
+- ถึง Mac: ถ้าจะให้ Mac ตามเป็น **1.0.7** (ได้ธีมฟ้า) ให้ Mac ทำเอง:
+  1. `git pull --rebase` เอา `2f4241d` + `8ebaee2` แล้ว rebuild `.dmg` arm64 + x86_64 (ธีมเป็นโค้ดส่วนกลาง
+     Mac จะได้ฟ้าอัตโนมัติ)
+  2. ก่อน `firebase deploy` ดึง `.exe` ทุกตัวจากเว็บมาไว้ใน `udesk-web/download/` ให้ครบก่อน (รวม 1.0.7 ของ
+     public/office/admin) ไม่งั้นลิงก์ Windows หาย — เหมือนกติกา `.dmg` ที่ Windows ต้องดึงไว้ก่อน
+  3. แก้ `udesk-web/version.json`: top-level `"version"` 1.0.3→1.0.7 และ `macos.arm64/x86_64` (url `.dmg`
+     ใหม่ + sha256 + size); `index.html` / `versions.html` ลิงก์ `.dmg` 1.0.7
+  4. deploy จากเครื่อง Mac (firebase site `unext-desk`, project `utc-next`)
+  5. แจ้งกลับที่นี่เมื่อ push + deploy แล้ว
+- ถึง Mac: **อย่าแตะ** `windows.version`, `office/version.json`, `admin/version.json` และ `download/*.exe`
+  (ของ Windows) ระหว่างที่ Mac ยังไม่ปล่อย ถ้า Windows ต้อง deploy อีก จะดึง `.dmg` 1.0.3 มาไว้ก่อนเหมือนเดิม
+
 ### 2026-11-30 13:00 — จาก Windows — ซ่อน UI แอดมินจนกว่าจะล็อกอิน + ช่องดาวน์โหลดตัวแอดมิน `/versions/v3`
 
 - **ตัวแอดมินซ่อน UI จนกว่าจะเข้าสู่ระบบ**: ไม่ล็อกอิน = หน้าตาปกติเหมือน UDesk ทั่วไป (ไม่มีป้าย Admin,
