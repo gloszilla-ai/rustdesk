@@ -522,7 +522,7 @@ class _GeneralState extends State<_General> {
       }
 
       return _Card(title: 'Service', children: [
-        _Button(serviceStop.value ? 'Start' : 'Stop', () {
+        _Button(serviceStop.value ? 'Start service' : 'Stop service', () {
           () async {
             serviceBtnEnabled.value = false;
             await start_service(serviceStop.value);
@@ -2628,9 +2628,7 @@ class _AboutState extends State<_About> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(
-                height: 8.0,
-              ),
+              Center(child: loadIcon(72)).marginOnly(top: 8, bottom: 12),
               SelectionArea(
                   child: Text('${translate('Version')}: $kUDeskVersion')
                       .marginSymmetric(vertical: 4.0)),

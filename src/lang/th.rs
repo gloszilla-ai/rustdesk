@@ -485,7 +485,7 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Exit", "ออก"),
         ("Open", "เปิด"),
         ("logout_tip", "คุณแน่ใจที่จะออกจากระบบหรือไม่?"),
-        ("Service", "เซอร์วิส"),
+        ("Service", "รับการเชื่อมต่อ"),
         ("Start", "เริ่ม"),
         ("Stop", "หยุด"),
         ("exceed_max_devices", "จำนวนอุปกรณ์ที่จัดการของคุณเต็มจำนวนแล้ว"),

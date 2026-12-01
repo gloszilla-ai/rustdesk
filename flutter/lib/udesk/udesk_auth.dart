@@ -26,11 +26,13 @@ const _kOptEmail = 'udesk-user-email';
 const _kOptName = 'udesk-user-name';
 const _kOptUid = 'udesk-user-uid';
 const _kOptRefreshToken = 'udesk-refresh-token';
+const _kOptPhoto = 'udesk-user-photo';
 
 class UdeskAuth {
   static final email = ''.obs;
   static final name = ''.obs;
   static final uid = ''.obs;
+  static final photo = ''.obs;
   static final busy = false.obs;
 
   static bool get signedIn => uid.value.isNotEmpty;
@@ -66,20 +68,23 @@ class UdeskAuth {
     email.value = bind.mainGetLocalOption(key: _kOptEmail);
     name.value = bind.mainGetLocalOption(key: _kOptName);
     uid.value = bind.mainGetLocalOption(key: _kOptUid);
+    photo.value = bind.mainGetLocalOption(key: _kOptPhoto);
   }
 
-  static Future<void> _save(
-      String email_, String name_, String uid_, String refreshToken) async {
+  static Future<void> _save(String email_, String name_, String uid_,
+      String refreshToken, String photo_) async {
     await bind.mainSetLocalOption(key: _kOptEmail, value: email_);
     await bind.mainSetLocalOption(key: _kOptName, value: name_);
     await bind.mainSetLocalOption(key: _kOptUid, value: uid_);
     await bind.mainSetLocalOption(key: _kOptRefreshToken, value: refreshToken);
+    await bind.mainSetLocalOption(key: _kOptPhoto, value: photo_);
     email.value = email_;
     name.value = name_;
     uid.value = uid_;
+    photo.value = photo_;
   }
 
-  static Future<void> signOut() => _save('', '', '', '');
+  static Future<void> signOut() => _save('', '', '', '', '');
 
   static String _random(int length) {
     const chars =
@@ -177,7 +182,7 @@ class UdeskAuth {
         return 'Failed';
       }
       await _save(fb['email'] ?? '', fb['displayName'] ?? '', fb['localId'],
-          fb['refreshToken'] ?? '');
+          fb['refreshToken'] ?? '', fb['photoUrl'] ?? '');
       return null;
     } catch (e) {
       debugPrint('UDesk sign-in: $e');
@@ -215,9 +220,14 @@ Widget udeskAccount(BuildContext context) {
         CircleAvatar(
           radius: 20,
           backgroundColor: MyTheme.accent,
-          child: Text(label.isEmpty ? '?' : label.characters.first.toUpperCase(),
-              style: const TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.w600)),
+          backgroundImage: UdeskAuth.photo.value.isNotEmpty
+              ? NetworkImage(UdeskAuth.photo.value)
+              : null,
+          child: UdeskAuth.photo.value.isNotEmpty
+              ? null
+              : Text(label.isEmpty ? '?' : label.characters.first.toUpperCase(),
+                  style: const TextStyle(
+                      color: Colors.white, fontWeight: FontWeight.w600)),
         ),
         const SizedBox(width: 12),
         Expanded(

@@ -45,7 +45,7 @@ const double kScrollbarThickness = 12.0;
 /// [kAppTypeMain] used by 'Desktop Main Page' , 'Mobile (Client and Server)', "Install Page"
 // UDesk's own release number, shown to users. The crate version stays at the upstream
 // RustDesk version because peers compare it to decide which protocol features to use.
-const String kUDeskVersion = "1.0.7";
+const String kUDeskVersion = "1.0.8";
 
 // UDesk admin build: a separate office installer that accepts the admin's connections
 // silently (no connection-manager window, no timer) via a baked permanent password.
