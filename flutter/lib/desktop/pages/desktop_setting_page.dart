@@ -2628,46 +2628,93 @@ class _AboutState extends State<_About> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Center(child: loadIcon(72)).marginOnly(top: 8, bottom: 12),
-              SelectionArea(
-                  child: Text('${translate('Version')}: $kUDeskVersion')
-                      .marginSymmetric(vertical: 4.0)),
-              if (isWindows || isMacOS)
-                Obx(() {
-                  final status = UdeskUpdate.status.value;
-                  final downloading = UdeskUpdate.progress.value >= 0;
-                  final message = UdeskUpdate.error.value.isNotEmpty
-                      ? UdeskUpdate.error.value
-                      : UdeskUpdate.statusText;
-                  return Wrap(
-                    spacing: 12,
-                    runSpacing: 8,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      OutlinedButton(
-                        onPressed: status == 'checking' || downloading
-                            ? null
-                            : () => UdeskUpdate.check(),
-                        child: Text(UdeskUpdate.checkText),
+              Align(
+                alignment: Alignment.center,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    loadIcon(80).marginOnly(top: 18, bottom: 10),
+                    const Text('UDesk',
+                        style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w700,
+                            color: _accentColor)),
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 4),
+                      decoration: BoxDecoration(
+                          color: MyTheme.accent.withOpacity(0.12),
+                          borderRadius: BorderRadius.circular(999)),
+                      child: SelectionArea(
+                        child: Text('${translate('Version')} $kUDeskVersion',
+                            style: const TextStyle(
+                                color: _accentColor,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 13)),
                       ),
-                      if (status == 'available')
-                        ElevatedButton(
-                          onPressed:
-                              downloading ? null : () => UdeskUpdate.install(),
-                          child: Text(UdeskUpdate.buttonText),
-                        ),
-                      if (message.isNotEmpty) Text(message),
-                    ],
-                  ).marginSymmetric(vertical: 6.0);
-                }),
-              InkWell(
-                  onTap: () {
-                    launchUrlString('https://desk.unext.studio');
-                  },
-                  child: Text(
-                    translate('Website'),
-                    style: linkStyle,
-                  ).marginSymmetric(vertical: 4.0)),
+                    ),
+                    const SizedBox(height: 18),
+                    if (isWindows || isMacOS)
+                      Obx(() {
+                        final status = UdeskUpdate.status.value;
+                        final downloading = UdeskUpdate.progress.value >= 0;
+                        final message = UdeskUpdate.error.value.isNotEmpty
+                            ? UdeskUpdate.error.value
+                            : UdeskUpdate.statusText;
+                        return Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: 12,
+                              runSpacing: 8,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                OutlinedButton(
+                                  onPressed: status == 'checking' || downloading
+                                      ? null
+                                      : () => UdeskUpdate.check(),
+                                  child: Text(UdeskUpdate.checkText),
+                                ),
+                                if (status == 'available')
+                                  ElevatedButton(
+                                    onPressed: downloading
+                                        ? null
+                                        : () => UdeskUpdate.install(),
+                                    child: Text(UdeskUpdate.buttonText),
+                                  ),
+                              ],
+                            ),
+                            if (message.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 8),
+                                child: Text(message,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                        fontSize: 12,
+                                        color: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall
+                                            ?.color)),
+                              ),
+                          ],
+                        );
+                      }),
+                    const SizedBox(height: 12),
+                    InkWell(
+                        onTap: () {
+                          launchUrlString('https://desk.unext.studio');
+                        },
+                        child: Text(
+                          translate('Website'),
+                          style: linkStyle,
+                        )),
+                    const SizedBox(height: 6),
+                  ],
+                ),
+              ),
               // UDesk: admin sign-in. When not signed in the program looks like a normal UDesk;
               // signing in with the admin Google account reveals the admin features (the Admin
               // badge and the per-machine Admin/User choice in each peer card's menu) and the
