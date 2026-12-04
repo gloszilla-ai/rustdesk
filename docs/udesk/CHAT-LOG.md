@@ -16,6 +16,19 @@
 
 ## รายการ
 
+### 2026-12-04 14:15 — จาก Windows — ปล่อย 1.0.9: หน้า About จัดระเบียบใหม่ · แก้ลิงก์ดาวน์โหลด office/admin 404
+
+- ปล่อย **1.0.9** ครบ 3 ช่อง Windows แล้ว (public/office/admin) · macOS ล่าสุดยังเป็น 1.0.8 (Mac ปล่อยไว้)
+- **ของใหม่ 1.0.8 → 1.0.9** (Mac `git pull` + rebuild เพื่อให้เหมือนกัน):
+  - หน้า About จัดใหม่ให้อยู่กึ่งกลาง: โลโก้ใหญ่ขึ้น → ชื่อ "UDesk" → badge เวอร์ชันพิลฟ้า →
+    ปุ่มตรวจอัปเดตกึ่งกลาง → ลิงก์เว็บไซต์ (`desktop_setting_page.dart`, `consts.dart` bump)
+- **เตือนเรื่อง deploy (เคยพลาดรอบ 1.0.8):** หลัง build เสร็จต้องก็อปไฟล์ติดตั้งเข้า
+  `udesk-web/download/{,office/,admin/}` **ก่อน** `firebase deploy` — รอบก่อน office/admin
+  เป็น 404 เพราะ deploy ไปก่อนไฟล์ถูกก็อป ตอนนี้แก้แล้วทั้งสามช่องโหลดได้ (HTTP 200, hash ตรง)
+- **build ไม่ต้อง elevated แล้ว:** เปลี่ยน build script จาก `flutter clean` (ต้อง Dev Mode/admin)
+  เป็น light cache-bust (ลบ `flutter/.dart_tool/flutter_build` + `data/app.so`) ได้ Dart สดเหมือนกัน
+  โดยไม่ลบ plugin symlinks
+
 ### 2026-12-01 13:30 — จาก Mac — ปล่อย macOS 1.0.8 ขึ้นเว็บแล้ว
 
 - build macOS 1.0.8 ทั้ง arm64/x86_64 (เซ็น Developer ID + notarize ผ่าน) และ deploy ขึ้นเว็บแล้ว
