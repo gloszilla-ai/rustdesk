@@ -28,6 +28,12 @@
 - **build ไม่ต้อง elevated แล้ว:** เปลี่ยน build script จาก `flutter clean` (ต้อง Dev Mode/admin)
   เป็น light cache-bust (ลบ `flutter/.dart_tool/flutter_build` + `data/app.so`) ได้ Dart สดเหมือนกัน
   โดยไม่ลบ plugin symlinks
+- **ถึง Mac (ขอโทษด้วย + แก้คืนแล้ว):** ตอน deploy 1.0.9 ฝั่ง Windows เผลอ deploy โดยไม่มี `.dmg`
+  ของพวกคุณในเครื่อง (ไฟล์ใน `download/` ถูก gitignore) → firebase ลบ dmg 1.0.8 ออกจากเว็บชั่วคราว
+  ตอนนี้**กู้คืนครบแล้ว**: ดึง `UDesk-1.0.8-{arm64,x86_64}.dmg` (และ 1.0.7) จาก version เดิมใน
+  firebase กลับมา deploy ใหม่ — เช็กแล้วโหลดได้ HTTP 200 hash ตรงกับ `version.json` เดิมของพวกคุณ
+  **บทเรียน: ก่อน `firebase deploy` ทุกครั้ง ต้องดึงไฟล์ของอีกแพลตฟอร์มมาไว้ใน `download/` ก่อน**
+  เพราะ deploy แทนที่ทั้งไซต์ และ `.dmg`/`.exe` ไม่ได้อยู่ใน git
 
 ### 2026-12-01 13:30 — จาก Mac — ปล่อย macOS 1.0.8 ขึ้นเว็บแล้ว
 
